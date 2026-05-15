@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Accessible HTML Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        form {
+            background-color: white;
+            padding: 25px;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group input,
+        .radio-group input {
+            width: auto;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: inline;
+        }
+
+        #passwordMessage {
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<form
+    role="form"
+    aria-labelledby="formTitle"
+>
+
+    <h2 id="formTitle">
+        Accessible Registration Form
+    </h2>
+
+    <div>
+        <label for="fullname">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            required
+            aria-required="true"
+        >
+    </div>
+
+    <div>
+        <label for="email">
+            Email Address
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            aria-required="true"
+        >
+    </div>
+
+    <div>
+        <label for="password">
+            Password
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="8"
+            pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+            aria-required="true"
+            aria-describedby="passwordHelp passwordMessage"
+        >
+
+        <small id="passwordHelp">
+            Password must contain at least
+            8 characters, one uppercase
+            letter, and one number.
+        </small>
+
+        <p id="passwordMessage"></p>
+    </div>
+
+    <fieldset>
+        <legend id="genderLabel">
+            Gender
+        </legend>
+
+        <div
+            class="radio-group"
+            aria-labelledby="genderLabel"
+        >
+            <input
+                type="radio"
+                id="male"
+                name="gender"
+                value="Male"
+                required
+            >
+
+            <label for="male">
+                Male
+            </label>
+
+            <input
+                type="radio"
+                id="female"
+                name="gender"
+                value="Female"
+            >
+
+            <label for="female">
+                Female
+            </label>
+        </div>
+    </fieldset>
+
+    <br>
+
+  
+    <div class="checkbox-group">
+        <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            required
+            aria-required="true"
+        >
+
+        <label for="terms">
+            I agree to the
+            Terms and Conditions
+        </label>
+    </div>
+
+    <button type="submit">
+        Submit
+    </button>
+
+</form>
+
+<script>
+    const password =
+        document.getElementById('password');
+
+    const passwordMessage =
+        document.getElementById(
+            'passwordMessage'
+        );
+
+    const form =
+        document.querySelector('form');
+
+
+    password.addEventListener(
+        'input',
+        function () {
+            const passwordValue =
+                password.value;
+
+            const strongPassword =
+                /(?=.*[A-Z])(?=.*[0-9]).{8,}/;
+
+            if (
+                strongPassword.test(
+                    passwordValue
+                )
+            ) {
+                passwordMessage.textContent =
+                    'Strong password';
+
+                passwordMessage.className =
+                    'success';
+            } else {
+                passwordMessage.textContent =
+                    'Weak password';
+
+                passwordMessage.className =
+                    'error';
+            }
+        }
+    );
+
+    form.addEventListener(
+        'submit',
+        function (event) {
+            event.preventDefault();
+
+            alert(
+                'Form submitted successfully!'
+            );
+        }
+    );
+</script>
+</body>
+</html>
